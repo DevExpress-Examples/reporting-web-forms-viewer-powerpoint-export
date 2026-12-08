@@ -3,6 +3,7 @@ using System.IO;
 using System.Web;
 using DevExpress.XtraReports.Web;
 using DevExpress.XtraReports.Web.WebDocumentViewer;
+using Microsoft.Extensions.Logging;
 
 namespace PowerPointExport {
     public class Global_asax : System.Web.HttpApplication {
@@ -15,7 +16,7 @@ namespace PowerPointExport {
             System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
             ASPxWebDocumentViewer.StaticInitialize();
 
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize((ex, message) => System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:\r\n{2}", DateTime.Now, message, ex));
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(builder => builder.AddDebug()));
 
             DevExpress.Web.ASPxWebControl.CallbackError += new EventHandler(Application_Error);
         }

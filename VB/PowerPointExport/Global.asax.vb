@@ -2,6 +2,7 @@ Imports System
 Imports System.Web
 Imports DevExpress.XtraReports.Web
 Imports DevExpress.XtraReports.Web.WebDocumentViewer
+Imports Microsoft.Extensions.Logging
 
 Namespace PowerPointExport
 
@@ -14,7 +15,7 @@ Namespace PowerPointExport
             Call DefaultWebDocumentViewerContainer.RegisterSingleton(Of WebDocumentViewerOperationLogger, CustomOperationLogger)()
             Net.ServicePointManager.SecurityProtocol = Net.ServicePointManager.SecurityProtocol Or Net.SecurityProtocolType.Tls12
             Call ASPxWebDocumentViewer.StaticInitialize()
-            DevExpress.XtraReports.Web.ClientControls.LoggerService.Initialize(Sub(ex, message) System.Diagnostics.Debug.WriteLine("[{0}]: Exception occurred. Message: '{1}'. Exception Details:" & Microsoft.VisualBasic.Constants.vbCrLf & "{2}", Date.Now, message, ex))
+            DevExpress.XtraReports.Web.ClientControls.LoggerService.SetLoggerFactory(LoggerFactory.Create(Sub(builder) builder.AddDebug()))
             AddHandler DevExpress.Web.ASPxWebControl.CallbackError, New EventHandler(AddressOf Application_Error)
         End Sub
 
